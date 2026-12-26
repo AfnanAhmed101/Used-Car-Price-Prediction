@@ -3,11 +3,12 @@ from sklearn.model_selection import train_test_split
 from xgboost import XGBRegressor
 from src.preprocessing.preprocess import create_preprocesser
 from sklearn.pipeline import Pipeline
-
+from src.features.build_features import build_features
 
 
 def load_data():
-    df = pd.read_csv("data/processed/data.csv")
+    df = pd.read_csv("data/raw/used_cars.csv")
+    df = build_features(df)
     return df
 
 
