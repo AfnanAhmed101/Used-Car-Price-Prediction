@@ -37,6 +37,14 @@ def engine_type(df):
 
     return df
 
+def convert_price(df):
+    df["price"] = (
+        df["price"]
+        .str.replace("$", "", regex=False)
+        .str.replace(",", "", regex=False)
+        .astype(float)
+    )
+    return df
 
 def build_features(df):
     df = create_car_age(df)
@@ -44,6 +52,7 @@ def build_features(df):
     df = create_displacement(df)
     df = cylinder(df)
     df = engine_type(df)
+    df = convert_price(df)
 
 
     return df
