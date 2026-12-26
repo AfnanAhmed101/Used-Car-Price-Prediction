@@ -54,4 +54,7 @@ def create_model(X_train, Y_train):
 def train():
     X_train, X_test, Y_train, Y_test =  split_data(load_data())
     return create_model(X_train, Y_train), X_test, Y_test
-   
+
+
+def predict(model, X_test):
+    return model.predict(X_test)
