@@ -6,6 +6,8 @@ An end-to-end machine learning regression project that predicts used car prices 
 
 This project explores and develops machine learning models to estimate the selling prices of used vehicles. It covers the complete machine learning workflow, from exploratory data analysis and preprocessing to model experimentation and hyperparameter tuning.
 
+The project also uses Docker to containerize the ML pipeline, making it easier to build, run, and distribute.
+
 ## Dataset
 
 - **Source:** [Kaggle – Used Car Price Prediction Dataset](https://www.kaggle.com/datasets/taeefnajib/used-car-price-prediction-dataset)
@@ -65,9 +67,45 @@ The following results were obtained on the test set, alongside 5-fold cross-vali
 
 **Tuned XGBoost Regressor**
 
-The tuned XGBoost model achieved the lowest cross-validation RMSE among the evaluated models. The trained and tuned XGBoost model is saved in the `models/tuned/` directory and can be reused for predictions without retraining.
+The tuned XGBoost model achieved the lowest cross-validation RMSE among the evaluated models. The tuned model is saved in the `models/tuned/` directory and can be reused for predictions without retraining.
 
 The test RMSE is considerably higher than the cross-validation RMSE due to extreme luxury-car prices and outliers in the test set.
+
+## Docker
+
+The project is containerized using Docker. The Docker image packages the source code, dependencies, and required data into an isolated environment.
+
+**Docker Hub:** [Used Car Price Prediction](https://hub.docker.com/repository/docker/onyxdevv/used-car-price-prediciton/general)
+
+### Build the Docker Image
+
+Clone the repository and navigate to the project directory. Then run:
+
+```bash
+docker build -t used-car-price-prediction .
+```
+
+### Run the Container
+
+```bash
+docker run -it used-car-price-prediction
+```
+
+This executes `main.py`, which runs the machine learning training and evaluation pipeline.
+
+### Pull the Image from Docker Hub
+
+You can also download the published image without building it locally:
+
+```bash
+docker pull onyxdevv/used-car-price-prediciton:latest
+```
+
+### Run the Published Image
+
+```bash
+docker run -it onyxdevv/used-car-price-prediciton:latest
+```
 
 ## Tech Stack
 
@@ -80,8 +118,6 @@ The test RMSE is considerably higher than the cross-validation RMSE due to extre
 - Jupyter Notebook
 - Git & GitHub
 - Docker
-- Pytest
-- Streamlit
 
 ## Project Structure
 
@@ -89,54 +125,40 @@ The test RMSE is considerably higher than the cross-validation RMSE due to extre
 Used-Car-Price-Prediction/
 │
 ├── data/
-│   ├── raw/  
-│   └── processed/ 
+│   ├── raw/
+│   └── processed/
 │
 ├── notebooks/
-│   ├── 01_eda.ipynb 
-│   ├── 02_preprocessing.ipynb 
+│   ├── 01_eda.ipynb
+│   ├── 02_preprocessing.ipynb
 │   └── 03_model_experiments.ipynb
 │
 ├── src/
-│   ├── preprocessing/ 
-│   │   └── preprocess.py   
+│   ├── preprocessing/
+│   │   └── preprocess.py
 │   │
 │   ├── features/
-│   │   └── build_features.py  
+│   │   └── build_features.py
 │   │
-│   ├── models/
-│   │   ├── train.py  
-│   │   ├── evaluate.py
-│   │   └── predict.py
-│   │
-│   └── utils/
-│
-├── tests/
-│   ├── test_preprocessing.py
-│   ├── test_features.py
-│   ├── test_model.py
-│   └── test_predictions.py
+│   └── model/
+│       ├── train.py
+│       └── evaluate.py
 │
 ├── models/
-│   ├── trained/ 
-│   └── tuned/ 
-│
-├── app/
-│   └── app.py
+│   ├── trained/
+│   └── tuned/
 │
 ├── .gitignore
-├── .dockerignore 
+├── .dockerignore
 ├── main.py
 ├── Dockerfile
-├── requirements.txt 
+├── requirements.txt
 └── README.md
-
 ```
 
 ## Future Improvements
 
-- Complete the prediction and evaluation modules.
 - Develop a Streamlit application for interactive predictions.
-- Add automated tests.
-- Containerize the application using Docker.
-
+- Add automated tests using Pytest.
+- Improve model performance through further experimentation.
+- Expand the prediction pipeline.
