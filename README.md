@@ -1,110 +1,125 @@
 # Used Car Price Prediction
 
-An end-to-end machine learning regression project that predicts used car prices based on vehicle specifications, brand, mileage, and other features.
+An end-to-end machine learning regression project that predicts used car prices based on vehicle specifications, brand, mileage, engine characteristics, and other features.
 
 ## Project Overview
 
-This project explores and develops machine learning models to estimate the selling prices of used vehicles. It covers the complete machine learning workflow, from exploratory data analysis and preprocessing to model experimentation and hyperparameter tuning.
+This project uses the Used Car Price Prediction dataset to explore, preprocess, and model used vehicle prices. Multiple regression algorithms were evaluated, and XGBoost was selected and tuned to improve predictive performance.
 
-The project also uses Docker to containerize the ML pipeline, making it easier to build, run, and distribute.
+The project also includes an interactive Streamlit application and Docker deployment.
 
 ## Dataset
 
-- **Source:** [Kaggle – Used Car Price Prediction Dataset](https://www.kaggle.com/datasets/taeefnajib/used-car-price-prediction-dataset)
-- **Records:** 4,009
-- **Target variable:** `price`
-- **Features:** Vehicle brand, model, model year, mileage, fuel type, engine specifications, transmission, exterior and interior colors, accident history, and clean title status.
+**Source:** [Used Car Price Prediction Dataset – Kaggle](https://www.kaggle.com/datasets/taeefnajib/used-car-price-prediction-dataset)
 
-## Workflow
+- Total records: 4,009
+- Target variable: `price`
+- Problem type: Regression
 
-### 1. Exploratory Data Analysis
+## Project Workflow
 
-- Analyzed numerical and categorical features.
-- Examined distributions, relationships, and outliers.
-- Investigated factors affecting used car prices.
+1. Exploratory Data Analysis (EDA)
+2. Data Preprocessing
+3. Feature Engineering
+4. Model Training and Comparison
+5. Hyperparameter Tuning
+6. Model Evaluation
+7. Streamlit Application
+8. Docker Deployment
 
-### 2. Data Preprocessing
+## Models Evaluated
 
-- Converted price and mileage into numerical values.
-- Handled missing values.
-- Extracted horsepower, engine displacement, cylinder count, and engine type.
-- Created a car age feature.
-
-### 3. Model Experimentation
-
-Seven regression models were evaluated:
+The following regression algorithms were evaluated:
 
 - Linear Regression
 - Ridge Regression
 - Lasso Regression
-- Decision Tree
-- Random Forest
+- Decision Tree Regressor
+- Random Forest Regressor
 - SGD Regressor
 - XGBoost Regressor
 
-### 4. Hyperparameter Tuning
+XGBoost was selected for hyperparameter tuning based on cross-validation performance.
 
-Used `RandomizedSearchCV` to optimize the XGBoost model and identify the best hyperparameter configuration.
+## Model Performance
 
-## Model Evaluation
+The tuned XGBoost model achieved the following results:
 
-The following results were obtained on the test set, alongside 5-fold cross-validation results.
+| Metric  |        Result |
+| ------- | ------------: |
+| MSE     | 17.77 Billion |
+| RMSE    |      $133,307 |
+| MAE     |       $17,249 |
+| CV RMSE |       $22,611 |
 
-| Model             |        MSE |        RMSE |        MAE |    CV RMSE |
-| ----------------- | ---------: | ----------: | ---------: | ---------: |
-| Linear Regression |     19.30B |     138,919 |     22,297 |     27,820 |
-| Ridge Regression  |     18.54B |     136,170 |     20,071 |     26,983 |
-| Lasso Regression  |     19.13B |     138,312 |     20,026 |     26,773 |
-| Decision Tree     |     18.73B |     136,868 |     21,152 |     34,206 |
-| Random Forest     |     17.71B |     133,072 |     18,314 |     26,655 |
-| SGD Regressor     |     18.48B |     135,927 |     20,904 |     28,123 |
-| XGBoost Regressor |     18.07B |     134,432 |     17,529 |     26,295 |
-| **Tuned XGBoost** | **17.77B** | **133,307** | **17,249** | **22,611** |
+The final model was selected based on its cross-validation RMSE.
 
-*Note: MSE values are rounded to billions. All other metrics are in USD.*
+## Streamlit Application
 
-## Final Model
+An interactive web application allows users to enter vehicle details and receive an estimated used car price.
 
-**Tuned XGBoost Regressor**
+**Features:**
 
-The tuned XGBoost model achieved the lowest cross-validation RMSE among the evaluated models. The tuned model is saved in the `models/tuned/` directory and can be reused for predictions without retraining.
+- Input vehicle specifications
+- Enter engine and mileage details
+- Specify vehicle condition and appearance
+- Generate price predictions using the tuned XGBoost model
+- View estimated prices through an interactive interface
 
-The test RMSE is considerably higher than the cross-validation RMSE due to extreme luxury-car prices and outliers in the test set.
+### Run Locally
 
-## Docker
+Install the dependencies:
 
-The project is containerized using Docker. The Docker image packages the source code, dependencies, and required data into an isolated environment.
+```bash
+pip install -r requirements.txt
+```
 
-**Docker Hub:** [Used Car Price Prediction](https://hub.docker.com/repository/docker/onyxdevv/used-car-price-prediciton/general)
+Launch the application:
 
-### Build the Docker Image
+```bash
+streamlit run app/app.py
+```
 
-Clone the repository and navigate to the project directory. Then run:
+The application will be available at:
+
+`http://localhost:8501`
+
+## Docker Deployment
+
+The project is containerized using Docker, allowing the Streamlit application to run in an isolated environment.
+
+### Build Docker Image
 
 ```bash
 docker build -t used-car-price-prediction .
 ```
 
-### Run the Container
+### Run Container
 
 ```bash
-docker run -it used-car-price-prediction
+docker run -p 8501:8501 used-car-price-prediction
 ```
 
-This executes `main.py`, which runs the machine learning training and evaluation pipeline.
+Access the application at:
 
-### Pull the Image from Docker Hub
+`http://localhost:8501`
 
-You can also download the published image without building it locally:
+### Docker Hub
+
+The Docker image is published on Docker Hub:
+
+[Used Car Price Prediction – Docker Hub](https://hub.docker.com/repository/docker/onyxdevv/used-car-price-prediciton/general)
+
+Pull the image:
 
 ```bash
 docker pull onyxdevv/used-car-price-prediciton:latest
 ```
 
-### Run the Published Image
+Run the published image:
 
 ```bash
-docker run -it onyxdevv/used-car-price-prediciton:latest
+docker run -p 8501:8501 onyxdevv/used-car-price-prediciton:latest
 ```
 
 ## Tech Stack
@@ -116,8 +131,9 @@ docker run -it onyxdevv/used-car-price-prediciton:latest
 - Scikit-learn
 - XGBoost
 - Jupyter Notebook
-- Git & GitHub
+- Streamlit
 - Docker
+- Git & GitHub
 
 ## Project Structure
 
@@ -148,6 +164,9 @@ Used-Car-Price-Prediction/
 │   ├── trained/
 │   └── tuned/
 │
+├── app/
+│   └── app.py
+│
 ├── .gitignore
 ├── .dockerignore
 ├── main.py
@@ -158,7 +177,11 @@ Used-Car-Price-Prediction/
 
 ## Future Improvements
 
-- Develop a Streamlit application for interactive predictions.
-- Add automated tests using Pytest.
+- Add automated testing with Pytest.
+- Improve the Streamlit application's interface and user experience.
+- Explore additional regression algorithms and feature-engineering techniques.
 - Improve model performance through further experimentation.
-- Expand the prediction pipeline.
+
+---
+
+**Note:** Predicted prices are estimates generated by a machine learning model and should not be considered guaranteed market values.
