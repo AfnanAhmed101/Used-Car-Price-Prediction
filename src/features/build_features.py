@@ -46,6 +46,17 @@ def convert_price(df):
     )
     return df
 
+def convert_mileage(df):
+    df["milage"] = (
+        df["milage"]
+        .astype(str)
+        .str.replace("mi.", "", regex=False)
+        .str.replace(",", "", regex=False)
+        .str.strip()
+        .astype(float)
+    )
+    return df
+
 def build_features(df):
     df = create_car_age(df)
     df = create_horse_power(df)
@@ -53,6 +64,7 @@ def build_features(df):
     df = cylinder(df)
     df = engine_type(df)
     df = convert_price(df)
+    df = convert_mileage(df)
 
 
     return df
