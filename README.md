@@ -2,6 +2,9 @@
 
 An end-to-end machine learning regression project that predicts used car prices based on vehicle specifications, brand, mileage, engine characteristics, and other features.
 
+<img width="1920" height="883" alt="image" src="https://github.com/user-attachments/assets/72ac2fff-2e21-4e32-9fb5-e5fb3c8403b7" />
+
+
 ## Project Overview
 
 This project uses the Used Car Price Prediction dataset to explore, preprocess, and model used vehicle prices. Multiple regression algorithms were evaluated, and XGBoost was selected and tuned to improve predictive performance.
